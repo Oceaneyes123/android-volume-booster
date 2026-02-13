@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleek Volume Booster</title>
+    <!-- Inter Font for a modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF7E5F;
+            --secondary: #FEB47B;
+            --accent: #FF7E5F;
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            --glass-bg: rgba(255, 255, 255, 0.04);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #FFFFFF;
+            --text-dim: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-main);
+            padding: 20px;
+        }
+
+        /* Main App Container */
+        .app-container {
+            width: 100%;
+            max-width: 400px;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            border-radius: 48px;
+            padding: 40px 24px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative background glow */
+        .app-container::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(255, 126, 95, 0.15) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin: 0;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            font-size: 14px;
+            color: var(--text-dim);
+            margin-top: 8px;
+            font-weight: 400;
+        }
+
+        /* Card Sections */
+        .card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 32px;
+            padding: 24px;
+            margin-bottom: 24px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(255, 126, 95, 0.3);
+        }
+
+        .flex-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .label {
+            font-size: 15px;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        /* Custom Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 52px;
+            height: 28px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider-toggle {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #334155;
+            transition: .4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 34px;
+        }
+
+        .slider-toggle:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        input:checked + .slider-toggle {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        input:checked + .slider-toggle:before {
+            transform: translateX(24px);
+        }
+
+        /* Value Display */
+        .value-container {
+            text-align: center;
+            padding: 10px 0 30px 0;
+        }
+
+        .main-value {
+            font-size: 64px;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 4px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 20px rgba(255, 126, 95, 0.2);
+        }
+
+        .value-unit {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Modern Range Input */
+        .range-wrapper {
+            padding: 0 10px;
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        input[type=range]:focus {
+            outline: none;
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            border: none;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #ffffff;
+            margin-top: -8px; /* Centers thumb on track */
+            box-shadow: 0 0 20px rgba(255, 126, 95, 0.6), 0 0 0 4px rgba(255, 126, 95, 0.2);
+            transition: transform 0.2s ease;
+        }
+
+        input[type=range]:active::-webkit-slider-thumb {
+            transform: scale(1.2);
+        }
+
+        /* Select styling */
+        .select-container {
+            position: relative;
+        }
+
+        select {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 15px;
+            font-family: inherit;
+            appearance: none;
+            cursor: pointer;
+            outline: none;
+            transition: background 0.3s;
+        }
+
+        select:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .select-container::after {
+            content: '▼';
+            font-size: 10px;
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-dim);
+            pointer-events: none;
+        }
+
+        /* Info Badge */
+        .info-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 16px;
+            padding: 12px 16px;
+            background: rgba(56, 189, 248, 0.05);
+            border-radius: 12px;
+            color: #7dd3fc;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .info-box span {
+            font-size: 16px;
+        }
+
+        /* Action Button */
+        .btn-primary {
+            width: 100%;
+            padding: 20px;
+            border-radius: 24px;
+            border: none;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 0 15px 30px rgba(255, 126, 95, 0.3);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(255, 126, 95, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .app-container {
+            animation: fadeIn 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <h1>Volume Booster</h1>
+        <p>Advanced Audio Fidelity Engine</p>
+    </header>
+
+    <!-- Main Control Section -->
+    <div class="card">
+        <div class="flex-row">
+            <span class="label">Volume Enhancement</span>
+            <label class="switch">
+                <input type="checkbox" checked id="toggleEnhancement">
+                <span class="slider-toggle"></span>
+            </label>
+        </div>
+        
+        <div class="value-container">
+            <div class="main-value" id="boostValue">15%</div>
+            <div class="value-unit">Boost Level</div>
+        </div>
+        
+        <div class="range-wrapper">
+            <input type="range" min="0" max="100" value="15" id="volumeSlider">
+        </div>
+    </div>
+
+    <!-- Preset Section -->
+    <div class="card">
+        <div class="label" style="margin-bottom: 12px;">Audio Preset</div>
+        <div class="select-container">
+            <select>
+                <option value="custom">Custom Configuration</option>
+                <option value="studio">Studio Master</option>
+                <option value="bass">Bass Explosion</option>
+                <option value="vocal">Crystal Vocals</option>
+                <option value="night">Night Mode</option>
+            </select>
+        </div>
+        
+        <div class="info-box">
+            <span>ⓘ</span>
+            <div>The engine remains active as long as the background process is running.</div>
+        </div>
+    </div>
+
+    <button class="btn-primary">Advanced Frequency Tuning</button>
+</div>
+
+<script>
+    const slider = document.getElementById('volumeSlider');
+    const display = document.getElementById('boostValue');
+    const toggle = document.getElementById('toggleEnhancement');
+
+    // Update value display as user slides
+    slider.addEventListener('input', (e) => {
+        const val = e.target.value;
+        display.textContent = `${val}%`;
+        
+        // Dynamic styling: dim value if enhancement is off
+        if (!toggle.checked) {
+            display.style.opacity = '0.3';
+        } else {
+            display.style.opacity = '1';
+        }
+    });
+
+    // Handle toggle switch state
+    toggle.addEventListener('change', () => {
+        if (!toggle.checked) {
+            display.style.filter = 'grayscale(1)';
+            display.style.opacity = '0.3';
+            slider.style.opacity = '0.5';
+            slider.disabled = true;
+        } else {
+            display.style.filter = 'none';
+            display.style.opacity = '1';
+            slider.style.opacity = '1';
+            slider.disabled = false;
+        }
+    });

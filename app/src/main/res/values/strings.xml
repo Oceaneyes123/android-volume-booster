@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">Volume Booster</string>
+    <string name="main_subtitle">Advanced Audio Fidelity Engine</string>
+    <string name="advanced_subtitle">Fine-tune frequency bands for optimal sound enhancement.</string>
+    <string name="boost_slider_label">Volume Boost Level</string>
+    <string name="boost_level_unit">BOOST LEVEL</string>
+    <string name="boost_percent">%1$d%%</string>
+    <string name="override_toggle">Volume Enhancement</string>
+    <string name="preset_label">Audio Preset</string>
+    <string name="advanced_settings">Advanced Frequency Settings</string>
+    <string name="advanced_settings_updated">Advanced Frequency Tuning</string>
+    <string name="safety_warning">⚠️ High boost levels may cause audio distortion or speaker damage. Use with caution.</string>
+    <string name="advanced_title">Frequency Control</string>
+    <string name="low_band">Low Frequencies (Bass)</string>
+    <string name="mid_band">Mid Frequencies (Vocals)</string>
+    <string name="high_band">High Frequencies (Treble)</string>
+    <string name="reset_default">Reset to Default</string>
+    <string name="foreground_note">ℹ️ Volume boost is active only while this app is running.</string>
+    <string name="foreground_note_updated">The engine remains active as long as the background process is running.</string>
+    <string name="boost_channel_name">Volume Boost</string>
+    <string name="boost_channel_description">Keeps audio boost active while app runs in background</string>
+    <string name="boost_notification_title">Volume boost is active</string>
+    <string name="boost_notification_text_on">Boost is enabled. It continues in background and on lock screen.</string>
+    <string name="boost_notification_text_off">Boost is disabled. Tap Enable to turn it on.</string>
+    <string name="boost_notification_enable">Enable</string>
+    <string name="boost_notification_disable">Disable</string>
+    <string name="notification_permission_denied_toast">Notification permission required to show persistent boost control — please allow notifications.</string>
+    <string name="notification_disabled_system_toast">Notifications are blocked for this app — open settings to enable them.</string>
+</resources>

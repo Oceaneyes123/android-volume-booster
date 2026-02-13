@@ -1,0 +1,41 @@
+<resources>
+    <!-- Primary Colors - Gradient Orange/Pink -->
+    <color name="color_primary">#FF7E5F</color>
+    <color name="color_primary_variant">#FEB47B</color>
+    <color name="color_secondary">#FF7E5F</color>
+    <color name="color_secondary_variant">#FEB47B</color>
+    
+    <!-- Dark Background Theme -->
+    <color name="color_background">#0f172a</color>
+    <color name="color_background_gradient_end">#1e293b</color>
+    
+    <!-- Glass Morphism -->
+    <color name="color_glass_bg">#0A0F1F1F</color>
+    <color name="color_glass_border">#1AFFFFFF</color>
+    <color name="color_card_bg">#0A0F1F1F</color>
+    
+    <!-- Surface Colors -->
+    <color name="color_surface">#1e293b</color>
+    <color name="color_on_primary">#FFFFFF</color>
+    <color name="color_on_secondary">#FFFFFF</color>
+    <color name="color_on_background">#FFFFFF</color>
+    
+    <!-- Accent & Status -->
+    <color name="color_accent">#FF7E5F</color>
+    <color name="color_success">#27AE60</color>
+    <color name="color_warning">#E74C3C</color>
+    
+    <!-- Text Colors -->
+    <color name="color_text_primary">#FFFFFF</color>
+    <color name="color_text_secondary">#94a3b8</color>
+    <color name="color_text_dim">#64748b</color>
+    
+    <!-- Info Badge -->
+    <color name="color_info_bg">#0D38BDF8</color>
+    <color name="color_info_text">#7dd3fc</color>
+    
+    <!-- Frequency Band Colors (Advanced Settings) -->
+    <color name="color_freq_low">#D84315</color>
+    <color name="color_freq_mid">#F57C00</color>
+    <color name="color_freq_high">#FFB300</color>
+</resources>
